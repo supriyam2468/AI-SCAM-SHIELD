@@ -20,6 +20,8 @@ const PORT = process.env.PORT || 5000;
 
 app.use(
   helmet({
+    hsts: false,
+    crossOriginOpenerPolicy: false,
     crossOriginResourcePolicy: { policy: 'cross-origin' },
     contentSecurityPolicy: {
       directives: {
@@ -28,7 +30,8 @@ app.use(
         styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
         fontSrc: ["'self'", 'https://fonts.gstatic.com', 'data:'],
         imgSrc: ["'self'", 'data:', 'blob:'],
-        connectSrc: ["'self'"]
+        connectSrc: ["'self'"],
+        upgradeInsecureRequests: null
       }
     }
   })
@@ -65,14 +68,16 @@ app.use('/api/scans', scanRoutes);
 app.use('/api', communityRoutes);
 app.use('/api/admin', adminRoutes);
 
-// Serve built React frontend in production / unified deployment
-const distDir = path.resolve(__dirname, '../../frontend/dist');
-if (fs.existsSync(path.join(distDir, 'index.html'))) {
-  app.use(express.static(distDir));
-  app.get('*', (req, res, next) => {
-    if (req.path.startsWith('/api')) return next();
-    res.sendFile(path.join(distDir, 'index.html'));
-  });
+// Serve built React frontend in local/container unified deployment (Vercel CDN handles static files directly)
+if (!process.env.VERCEL) {
+  const distDir = path.resolve(__dirname, '../../frontend/dist');
+  if (fs.existsSync(path.join(distDir, 'index.html'))) {
+    app.use(express.static(distDir));
+    app.get('*', (req, res, next) => {
+      if (req.path.startsWith('/api')) return next();
+      res.sendFile(path.join(distDir, 'index.html'));
+    });
+  }
 }
 
 app.use((err, _req, res, _next) => {
@@ -82,8 +87,8 @@ app.use((err, _req, res, _next) => {
 
 const isMain = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
 if (isMain) {
-  app.listen(PORT, () => {
-    console.log(`AI Scam Shield running on http://localhost:${PORT}`);
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log(`AI Scam Shield running on http://localhost:${PORT} (LAN accessible on port ${PORT})`);
   });
 }
 

@@ -1,11 +1,17 @@
 import dns from 'node:dns/promises';
 import tls from 'node:tls';
 import crypto from 'node:crypto';
+import path from 'node:path';
+import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import Jimp from 'jimp';
 import jsQR from 'jsqr';
 import Tesseract from 'tesseract.js';
 import db from '../db/database.js';
 import { redactSensitiveData } from '../middleware/auth.js';
+
+const __aiDir = path.dirname(fileURLToPath(import.meta.url));
+const localTessdataDir = path.resolve(__aiDir, '../../data/tessdata');
 
 // ---------- 1. Expanded Real-World Scam Classifier (Naive Bayes) ----------
 const TRAINING_SAMPLES = [
@@ -541,9 +547,18 @@ export function findSimilarScams(text) {
   return matches.sort((a, b) => b.similarity - a.similarity).slice(0, 3);
 }
 
-// ---------- 7. OCR & QR Extraction ----------
+// ---------- 7. OCR & QR Extraction (Supports 100% Offline Local Tessdata) ----------
 export async function extractTextFromImageBuffer(buffer) {
-  const result = await Tesseract.recognize(buffer, 'eng', { logger: () => {} });
+  const hasLocalModel = fs.existsSync(path.join(localTessdataDir, 'eng.traineddata.gz'));
+  const opts = hasLocalModel
+    ? {
+        langPath: localTessdataDir,
+        cacheMethod: 'none',
+        ...(process.env.VERCEL ? { cachePath: '/tmp/tesscache' } : {}),
+        logger: () => {}
+      }
+    : { ...(process.env.VERCEL ? { cachePath: '/tmp/tesscache' } : {}), logger: () => {} };
+  const result = await Tesseract.recognize(buffer, 'eng', opts);
   return (result?.data?.text || '').trim();
 }
 

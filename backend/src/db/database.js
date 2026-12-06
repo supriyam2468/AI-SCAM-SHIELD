@@ -6,7 +6,9 @@ import bcrypt from 'bcryptjs';
 import crypto from 'node:crypto';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const dataDir = path.resolve(__dirname, '../../data');
+const dataDir = process.env.VERCEL
+  ? '/tmp/scamshield-data'
+  : path.resolve(__dirname, '../../data');
 fs.mkdirSync(dataDir, { recursive: true });
 
 const dbPath = path.join(dataDir, 'scamshield.db');

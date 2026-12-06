@@ -167,7 +167,7 @@ test('Admin login + Live Metrics + Community Duplicate Detection work', async ()
   const adminVerify = await fetch(`${baseUrl}/api/auth/verify-2fa`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ challengeId: adminChallenge.challengeId, code: 'SHLD-8492' })
+    body: JSON.stringify({ challengeId: adminChallenge.challengeId, code: generateTotpCode('NB2W45DFOIZA45DF') })
   });
   const adminData = await adminVerify.json();
   assert.ok(adminData.token);

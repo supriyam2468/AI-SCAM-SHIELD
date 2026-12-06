@@ -19,7 +19,7 @@ body {
     radial-gradient(circle at 88% 18%, rgba(239, 246, 255, 0.7), transparent 40%),
     linear-gradient(180deg, #FAF2EA 0%, #F7EBDF 55%, #FAF2EA 100%);
   color: var(--text-body);
-  font-family: 'Plus Jakarta Sans', 'Noto Sans Kannada', 'Noto Sans Devanagari', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Noto Sans Kannada', 'Noto Sans Devanagari', 'Nirmala UI', 'Segoe UI', system-ui, sans-serif;
   min-height: 100vh;
 }
 
