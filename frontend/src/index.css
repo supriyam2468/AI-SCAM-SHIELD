@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-skin-base: #FAF2EA;
+  --bg-skin-warm: #F4E5D6;
+  --bg-card: #FFFDFB;
+  --text-heading: #172554;
+  --text-body: #475569;
+  --accent-blue: #2563EB;
+  --accent-teal: #0D9488;
+}
+
+html,
+body {
+  background-color: var(--bg-skin-base);
+  background-image: radial-gradient(circle at 12% 8%, rgba(244, 229, 214, 0.95), transparent 45%),
+    radial-gradient(circle at 88% 18%, rgba(239, 246, 255, 0.7), transparent 40%),
+    linear-gradient(180deg, #FAF2EA 0%, #F7EBDF 55%, #FAF2EA 100%);
+  color: var(--text-body);
+  font-family: 'Plus Jakarta Sans', 'Noto Sans Kannada', 'Noto Sans Devanagari', sans-serif;
+  min-height: 100vh;
+}
+
+.skin-card {
+  background-color: rgba(255, 253, 251, 0.94);
+  border: 1px solid #EBDAC9;
+  box-shadow: 0 8px 24px -6px rgba(120, 84, 52, 0.08);
+  border-radius: 1rem;
+}
+
+.skin-surface {
+  background-color: #F6E9DC;
+  border: 1px solid #E6D1BC;
+}
+
+.elderly-mode {
+  font-size: 1.15rem;
+}
+
+.elderly-mode button,
+.elderly-mode a,
+.elderly-mode input,
+.elderly-mode select,
+.elderly-mode textarea {
+  font-size: 1.08rem;
+}

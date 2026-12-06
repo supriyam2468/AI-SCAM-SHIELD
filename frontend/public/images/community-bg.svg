@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAF2EA"/>
+      <stop offset="50%" stop-color="#F3E4D7"/>
+      <stop offset="100%" stop-color="#FAF2EA"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="400" fill="url(#bg)"/>
+  <g opacity="0.28" stroke="#2563EB" stroke-width="1.8">
+    <line x1="180" y1="110" x2="420" y2="190"/>
+    <line x1="420" y1="190" x2="680" y2="100"/>
+    <line x1="680" y1="100" x2="960" y2="210"/>
+    <line x1="420" y1="190" x2="560" y2="300"/>
+    <line x1="560" y1="300" x2="960" y2="210"/>
+    <line x1="960" y1="210" x2="1080" y2="110"/>
+  </g>
+  <g opacity="0.35">
+    <circle cx="180" cy="110" r="18" fill="#172554"/>
+    <circle cx="420" cy="190" r="24" fill="#2563EB"/>
+    <circle cx="680" cy="100" r="20" fill="#0D9488"/>
+    <circle cx="560" cy="300" r="16" fill="#0D9488"/>
+    <circle cx="960" cy="210" r="26" fill="#172554"/>
+    <circle cx="1080" cy="110" r="14" fill="#2563EB"/>
+  </g>
+</svg>
